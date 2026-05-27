@@ -2,7 +2,7 @@
 {
     'name': "Sale delay multi company",
     
-    'summary': "",
+    'summary': "Company-dependent customer lead time on products and variants",
   
     'license': 'OPL-1',
 
@@ -10,7 +10,7 @@
 
     'category': '',
   
-    'version': '17.0.0.2',
+    'version': '17.0.0.3',
   
     'website': "http://www.stesi.consulting",
 
