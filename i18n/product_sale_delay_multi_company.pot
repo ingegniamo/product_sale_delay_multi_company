@@ -1,0 +1,59 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* product_sale_delay_multi_company
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-07 09:14+0000\n"
+"PO-Revision-Date: 2026-09-07 09:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: product_sale_delay_multi_company
+#: model:ir.model.fields,field_description:product_sale_delay_multi_company.field_product_product__sale_delay
+#: model:ir.model.fields,field_description:product_sale_delay_multi_company.field_product_template__sale_delay
+msgid "Customer Lead Time"
+msgstr ""
+
+#. module: product_sale_delay_multi_company
+#: model:ir.model.fields,help:product_sale_delay_multi_company.field_product_template__sale_delay
+msgid ""
+"Delivery lead time, in days. It's the number of days, promised to the "
+"customer, between the confirmation of the sales order and the delivery."
+msgstr ""
+
+#. module: product_sale_delay_multi_company
+#: model:ir.model.fields,field_description:product_sale_delay_multi_company.field_product_product__display_name
+#: model:ir.model.fields,field_description:product_sale_delay_multi_company.field_product_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: product_sale_delay_multi_company
+#: model:ir.model.fields,field_description:product_sale_delay_multi_company.field_product_product__id
+#: model:ir.model.fields,field_description:product_sale_delay_multi_company.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: product_sale_delay_multi_company
+#: model:ir.model,name:product_sale_delay_multi_company.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: product_sale_delay_multi_company
+#: model:ir.model,name:product_sale_delay_multi_company.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: product_sale_delay_multi_company
+#: model:ir.model.fields,help:product_sale_delay_multi_company.field_product_product__sale_delay
+msgid ""
+"The average delay in days between the confirmation of the customer order and"
+" the delivery of the finished products. It is the time you promise to your "
+"customers."
+msgstr ""

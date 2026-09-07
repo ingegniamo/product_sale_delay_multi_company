@@ -7,7 +7,7 @@
     'license': 'OPL-1',
     'author': "STeSI Consulting",
     'category': 'Inventory',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'website': "https://github.com/ingegniamo/product_sale_delay_multi_company",
 
     'depends': [
