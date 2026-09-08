@@ -22,11 +22,18 @@ la ignorava la 17.0.
 
 `ir.property` nella 19.0 non esiste più — né il modello né la tabella — e
 l'aggiornamento del nucleo la elimina. Se è già sparita quando questo script
-gira, si legge la copia di sicurezza che lo script di pre-aggiornamento
-(`plans/terzani_pre_upgrade_sale_delay.sql`) lascia in
-`stesi_sale_delay_backup`. Se non c'è nemmeno quella, non si inventa niente: si
-converte la colonna e si scrive un errore nel log con i numeri, così chi
-aggiorna sa che i valori vanno recuperati da un backup.
+gira, si legge la copia lasciata in `stesi_sale_delay_backup` da chi è passato
+prima, sul lato 17.0:
+
+  * automaticamente, da `migrations/17.0.0.3/post-migration.py` sul ramo 17.0
+    di questo stesso modulo, che gira al primo aggiornamento del modulo sul 17;
+  * a mano, da `plans/terzani_sale_delay.py <database>`, che fa la stessa cosa
+    e sa anche **controllare** il risultato da questa parte del guado.
+
+Se non c'è nemmeno quella non si inventa niente: si converte la colonna e si
+scrive un errore nel log, così chi aggiorna sa che i valori vanno recuperati da
+un backup. E in coda si verifica di aver rimesso tutto, confrontando i valori
+attesi con quelli che stanno davvero nel jsonb.
 """
 import json
 import logging
@@ -145,3 +152,34 @@ def migrate(cr, version):
         """.format(tabella=tabella), (json.dumps(per_azienda), res_id))
         scritti += cr.rowcount
     _logger.info("sale_delay: %s record valorizzati", scritti)
+
+    # 3. si controlla di aver rimesso tutto: i valori attesi contro quelli che
+    #    stanno davvero nel jsonb. Un aggiornamento che perde dati per strada
+    #    non deve passare in silenzio.
+    _verifica(cr, valori, scritti)
+
+
+def _verifica(cr, valori, scritti):
+    attesi = sum(len(v) for v in valori.values())
+    trovati = 0
+    for tabella in TABELLE.values():
+        cr.execute("""
+            SELECT coalesce(sum(jsonb_array_length(
+                       coalesce(jsonb_path_query_array(sale_delay, '$.keyvalue()'), '[]'::jsonb))), 0)
+              FROM {tabella} WHERE sale_delay IS NOT NULL
+        """.format(tabella=tabella))
+        trovati += int(cr.fetchone()[0] or 0)
+
+    if scritti != len(valori):
+        _logger.error(
+            "sale_delay: %s record da valorizzare ma %s aggiornati: %s non "
+            "esistono piu' a database (prodotti cancellati fra la copia e "
+            "l'aggiornamento?)", len(valori), scritti, len(valori) - scritti)
+    if trovati < attesi:
+        _logger.error(
+            "sale_delay: attesi %s valori per azienda, nel jsonb ce ne sono %s. "
+            "CONTROLLARE: qualcosa non e' stato riportato.", attesi, trovati)
+    else:
+        _logger.info(
+            "sale_delay: verifica a posto, %s valori per azienda su %s record",
+            trovati, scritti)
